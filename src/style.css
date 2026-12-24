@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+html {
+  color-scheme: light dark;
+  font-family: var(--font-sans, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+}
+html[data-ui-mode="dark"] { color-scheme: dark; }
+html[data-ui-mode="light"] { color-scheme: light; }
+
+body {
+  --ui-bg: #f6f7fa;
+  --ui-card: #ffffff;
+  --ui-border: rgba(15, 23, 42, 0.16);
+  --ui-fg: #0f172a;
+  --ui-muted: #334155;
+  --ui-primary: #111827;
+  --ui-primary-fg: #ffffff;
+  --ui-success: #15803d;
+  --ui-error: #dc2626;
+  background-color: var(--color-background-primary, var(--ui-bg));
+  color: var(--color-text-primary, var(--ui-fg));
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-ui-mode="light"]) body {
+    --ui-bg: #050507;
+    --ui-card: #0d0d11;
+    --ui-border: rgba(216, 238, 255, 0.18);
+    --ui-fg: #e5d9f8;
+    --ui-muted: #a1a1aa;
+    --ui-primary: #e5d9f8;
+    --ui-primary-fg: #000000;
+    --ui-success: #9ece6a;
+    --ui-error: #f7768e;
+  }
+}
+
+html[data-ui-mode="dark"] body {
+  --ui-bg: #050507; --ui-card: #0d0d11; --ui-border: rgba(216, 238, 255, 0.18);
+  --ui-fg: #e5d9f8; --ui-muted: #a1a1aa; --ui-primary: #e5d9f8;
+  --ui-primary-fg: #000000; --ui-success: #9ece6a; --ui-error: #f7768e;
+  background-color: var(--ui-bg); color: var(--ui-fg);
+}
+html[data-ui-mode="light"] body {
+  --ui-bg: #f6f7fa; --ui-card: #ffffff; --ui-border: rgba(15, 23, 42, 0.16);
+  --ui-fg: #0f172a; --ui-muted: #334155; --ui-primary: #111827;
+  --ui-primary-fg: #ffffff; --ui-success: #15803d; --ui-error: #dc2626;
+  background-color: var(--ui-bg); color: var(--ui-fg);
+}
+@media (prefers-contrast: more) {
+  html:not([data-ui-mode="dark"]) body { --ui-border: rgba(15, 23, 42, 0.42); }
+  html:not([data-ui-mode="light"]) body { --ui-border: rgba(216, 238, 255, 0.42); }
+}
+
+/* Host MCP App styles.variables take priority when in System mode, falling back cleanly in Chrome */
+.surf-bg { background-color: var(--color-background-primary, var(--ui-bg)); }
+.surf-card { background-color: var(--color-background-secondary, var(--ui-card)); }
+.surf-border { border-color: var(--color-border-primary, var(--ui-border)); }
+.surf-fg { color: var(--color-text-primary, var(--ui-fg)); }
+.surf-muted { color: var(--color-text-secondary, var(--ui-muted)); }
+.surf-primary { background-color: var(--color-background-inverse, var(--ui-primary)); color: var(--color-text-inverse, var(--ui-primary-fg)); }
+.surf-primary-border { border-color: var(--color-border-inverse, var(--ui-primary)); }
+.surf-success { color: var(--color-text-success, var(--ui-success)); }
+.surf-error { color: var(--color-text-danger, var(--ui-error)); }
+.surf-danger-btn {
+  color: var(--color-text-danger, var(--ui-error));
+  border-color: color-mix(in srgb, var(--color-text-danger, var(--ui-error)) 42%, transparent);
+}
+.surf-danger-btn:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--color-text-danger, var(--ui-error)) 12%, transparent);
+}
+.input-invalid {
+  border-color: var(--color-border-danger, var(--ui-error)) !important;
+  box-shadow: 0 0 0 1px var(--color-border-danger, var(--ui-error));
+}
+
+html[data-ui-mode="dark"] .surf-bg, html[data-ui-mode="light"] .surf-bg { background-color: var(--ui-bg); }
+html[data-ui-mode="dark"] .surf-card, html[data-ui-mode="light"] .surf-card { background-color: var(--ui-card); }
+html[data-ui-mode="dark"] .surf-border, html[data-ui-mode="light"] .surf-border { border-color: var(--ui-border); }
+html[data-ui-mode="dark"] .surf-fg, html[data-ui-mode="light"] .surf-fg { color: var(--ui-fg); }
+html[data-ui-mode="dark"] .surf-muted, html[data-ui-mode="light"] .surf-muted { color: var(--ui-muted); }
+html[data-ui-mode="dark"] .surf-primary, html[data-ui-mode="light"] .surf-primary { background-color: var(--ui-primary); color: var(--ui-primary-fg); }
+html[data-ui-mode="dark"] .surf-primary-border, html[data-ui-mode="light"] .surf-primary-border { border-color: var(--ui-primary); }
+html[data-ui-mode="dark"] .surf-success, html[data-ui-mode="light"] .surf-success { color: var(--ui-success); }
+html[data-ui-mode="dark"] .surf-error, html[data-ui-mode="light"] .surf-error { color: var(--ui-error); }
+html[data-ui-mode="dark"] .surf-danger-btn, html[data-ui-mode="light"] .surf-danger-btn {
+  color: var(--ui-error);
+  border-color: color-mix(in srgb, var(--ui-error) 42%, transparent);
+}
+html[data-ui-mode="dark"] .input-invalid, html[data-ui-mode="light"] .input-invalid {
+  border-color: var(--ui-error) !important;
+  box-shadow: 0 0 0 1px var(--ui-error);
+}
+
+.home-mask {
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 12%, rgba(0,0,0,0.6) 35%, rgba(0,0,0,0.25) 55%, rgba(0,0,0,0.07) 72%, rgba(0,0,0,0) 85%, rgba(0,0,0,0) 100%);
+  mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 12%, rgba(0,0,0,0.6) 35%, rgba(0,0,0,0.25) 55%, rgba(0,0,0,0.07) 72%, rgba(0,0,0,0) 85%, rgba(0,0,0,0) 100%);
+}
+
+input[type="range"] { -webkit-appearance: none; appearance: none; height: 8px; border-radius: 999px; outline: none; cursor: pointer; }
+input[type="range"]:focus-visible {
+  outline: 2px solid var(--color-ring-primary, #7dcfff);
+  outline-offset: 4px;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: 16px; height: 16px; border-radius: 50%;
+  background: #ffffff; border: 2px solid #000000; box-shadow: 0 0 0 1px rgba(255,255,255,0.45); cursor: pointer;
+}
+.checker {
+  background-image:
+    linear-gradient(45deg, rgba(128,128,128,0.16) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(128,128,128,0.16) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(128,128,128,0.16) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(128,128,128,0.16) 75%);
+  background-size: 12px 12px;
+  background-position: 0 0, 0 6px, 6px -6px, -6px 0;
+}
+
+.el-pick {
+  cursor: pointer;
+  outline: 1px dashed transparent;
+  outline-offset: 2px;
+  transition: outline-color 120ms ease, box-shadow 120ms ease;
+}
+.el-pick:hover {
+  outline-color: rgba(201, 168, 255, 0.55);
+}
+.el-pick:focus-visible {
+  outline: 2px solid var(--color-ring-primary, #7dcfff);
+  outline-offset: 2px;
+}
+.el-picked {
+  outline: 1.5px solid rgba(125, 207, 255, 0.9) !important;
+  box-shadow: 0 0 0 2px rgba(125, 207, 255, 0.18);
+}

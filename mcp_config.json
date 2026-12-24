@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "studio": {
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/server/server.mjs"
+      ],
+      "env": {
+        "THEME_STUDIO_HTML": "${PLUGIN_ROOT}/dist/index.html"
+      }
+    }
+  }
+}

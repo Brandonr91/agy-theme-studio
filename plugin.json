@@ -1,0 +1,18 @@
+{
+  "name": "agy-theme-studio",
+  "displayName": "AGY Theme Studio",
+  "version": "1.0.0",
+  "description": "Visual side-pane and sidebar Theme Studio with live HSL+Alpha sliders, WCAG AA contrast audit, 10 animated SVG backgrounds, 10 column rail styles, Smart Logo Sizer, and direct chat edits.",
+  "author": {
+    "name": "Brandonr91",
+    "url": "https://github.com/Brandonr91"
+  },
+  "homepage": "https://github.com/Brandonr91/agy-theme-studio",
+  "repository": "https://github.com/Brandonr91/agy-theme-studio",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Open Theme Studio in the side pane",
+    "Customize my current theme and animated wallpapers",
+    "Open Smart Logo Sizer in Theme Studio"
+  ]
+}

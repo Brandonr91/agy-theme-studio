@@ -1,0 +1,34 @@
+{
+  "name": "agy-theme-studio",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Interactive AGY Theme Studio MCP App plugin: live HSL sliders, WCAG AA audit, 10 animated backgrounds, 10 column rails, Smart Logo Sizer, and direct chat edits.",
+  "author": {
+    "name": "Brandonr91",
+    "url": "https://github.com/Brandonr91"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Brandonr91/agy-theme-studio.git"
+  },
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "start:mcp": "node server/index.mjs",
+    "package:plugin": "npm run build && node scripts/package-plugin.mjs",
+    "test:mcp": "node scripts/verify-mcp.mjs",
+    "test": "node scripts/test-suite.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/ext-apps": "^1.0.1",
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.4",
+    "tailwindcss": "^4.1.4",
+    "vite": "^6.3.2",
+    "vite-plugin-singlefile": "^2.2.0"
+  }
+}
